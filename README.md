@@ -1,184 +1,363 @@
-# ⚖️ NYAYA.ai: Legal Intelligence for The Next Generation
+# ⚖️ LEXORA.ai – Legal Intelligence for Everyone
 
-![Status](https://img.shields.io/badge/status-active-success.svg) ![Python](https://img.shields.io/badge/python-3.11-blue.svg) ![FastAPI](https://img.shields.io/badge/FastAPI-v0.100+-005571.svg) ![LLM](https://img.shields.io/badge/LLM-Llama--3.3--70B-orange) ![Pinecone](https://img.shields.io/badge/Vector%20DB-Pinecone-blueviolet)
+![Project Status](https://img.shields.io/badge/Status-Active-success)
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688)
+![AI](https://img.shields.io/badge/AI-RAG%20Based-orange)
+![Domain](https://img.shields.io/badge/Domain-Legal%20Technology-purple)
 
-**NYAYA.ai** is a revolutionary, full-stack legal companion designed to democratize justice. By leveraging **Retrieval-Augmented Generation (RAG)**, it simplifies complex legal procedures, providing citizens and professionals with instant, accurate insights into the Indian Constitution and the new **Bhartiya Nyaya Sanhita (BNS)**.
+**LEXORA.ai** is an AI-powered legal awareness and assistance platform designed to make Indian legal information more accessible, understandable, and easier to navigate.
 
-> **"Justice Democratized."**
+The platform uses **Retrieval-Augmented Generation (RAG)** to retrieve relevant legal information and generate context-based responses. It helps users understand the Indian Constitution, legal provisions, the Bharatiya Nyaya Sanhita (BNS), and other legal concepts through a conversational interface.
 
----
-
-## 🌐 Live Demo
-
-🚀 **Frontend:** https://samvidhan-ai-psi.vercel.app/
-
-⚙️ **Backend API:** https://jain-mayukh-samvidhan-ai.hf.space
-
-> ⚠️ *Note:* The backend may take a few seconds to wake up on first request due to free-tier hosting.
+The primary objective of LEXORA.ai is to bridge the gap between complex legal language and everyday citizens by providing simplified legal explanations and intelligent legal information retrieval.
 
 ---
 
-## 📸 Interface Preview
+## 📌 Table of Contents
 
-### 🏠 Landing Dashboard
-The gateway to legal intelligence, featuring real-time updates and core legal metrics.
+- [Project Overview](#-project-overview)
+- [Key Features](#-key-features)
+- [System Architecture](#-system-architecture)
+- [Technology Stack](#-technology-stack)
+- [Project Structure](#-project-structure)
+- [Installation and Setup](#-installation-and-setup)
+- [Environment Configuration](#-environment-configuration)
+- [Running the Application](#-running-the-application)
+- [Evaluation and Testing](#-evaluation-and-testing)
+- [Future Enhancements](#-future-enhancements)
+- [Contributing](#-contributing)
+- [Disclaimer](#-disclaimer)
+- [License](#-license)
 
-<img width="1832" height="1042" alt="Screenshot 2025-12-17 222043" src="https://github.com/user-attachments/assets/463acd4d-27d3-40c8-9871-1ecc07dc2ffc" /> 
+---
 
-*Current Scale: 395+ Articles | 15,000+ Precedents | 98% Accuracy*
+## 🎯 Project Overview
 
-### 💬 BNS Code Conversational AI
-An advanced chat interface for deep legal querying, document analysis, and simplified explanations.
+Understanding Indian laws and legal procedures can be challenging because of complex terminology, lengthy legal documents, and limited access to simplified legal resources.
 
-<img width="1881" height="1038" alt="Screenshot 2025-12-17 222133" src="https://github.com/user-attachments/assets/1867695a-84fd-4f60-a58b-2863fc2f2960" /> 
+LEXORA.ai addresses these challenges through an AI-driven platform that combines semantic search, document analysis, and natural language processing.
 
-*Example: Real-time analysis of Article 21 (Protection of Life and Personal Liberty).*
+Users can interact with the platform using natural language queries and receive relevant legal information supported by retrieved context.
+
+### Project Objectives
+
+- Improve public awareness of Indian laws and constitutional rights.
+- Simplify complex legal terminology into understandable explanations.
+- Enable semantic retrieval of relevant legal provisions.
+- Provide AI-assisted legal document analysis.
+- Support legal information discovery through conversational AI.
+- Improve accessibility to legal knowledge through an intuitive interface.
 
 ---
 
 ## 🚀 Key Features
 
-### 🧑‍⚖️ Virtual Intelligence
-* **AI Judge (Verdict Predictor):** Analyzes case scenarios to identify applicable sections under the new **BNS (2023)** and predicts likely legal outcomes and bail eligibility.
-* **Semantic Legal Search:** Navigate 395+ constitutional articles using natural language queries—no exact legal citations required.
-* **BNS Code Assistant:** A dedicated module specifically designed to handle the transition from the IPC to the new Bhartiya Nyaya Sanhita framework.
-* **Jargon Simplifier:** Converts dense, "legalese" court judgments into plain, actionable language.
+### 1. ⚖️ AI Legal Assistant
 
-### 📝 Legal Drafting & Analysis
-* **Automated Document Drafter:** Instantly generates professional legal templates (Agreements, Affidavits, Petitions) with dynamic AI guidance.
-* **PDF Analysis (OCR):** Upload legal notices, FIRs, or contracts directly via the attachment tool (📎). The AI extracts text, evaluates risks, and highlights critical deadlines.
-* **Instant PDF Export:** Export AI-generated drafts directly to professional PDF format with a single click.
+- Conversational interface for legal queries.
+- Provides simplified explanations of legal concepts.
+- Retrieves relevant legal information based on user queries.
+- Supports context-based responses using RAG.
 
-### 🎨 UI/UX & Accessibility
-* **SaaS Style Dashboard:** Sleek, dark-themed interface with a live ticker for Supreme Court updates and e-filing news.
-* **Multilingual Voice Search:** Integrated **Speech-to-Text** (🎤) supporting Hinglish and Hindi for enhanced accessibility.
-* **Quick-Action Chips:** One-tap buttons for trending legal topics like "Murder Punishment," "Cyber Crime," and "Self Defense."
+### 2. 🔍 Semantic Legal Search
+
+- Search legal information using natural language.
+- Retrieve relevant constitutional articles and legal provisions.
+- Reduce dependency on exact legal keywords or section numbers.
+- Provide contextually relevant search results.
+
+### 3. 📚 Indian Constitution and BNS Support
+
+- Explore constitutional articles and fundamental rights.
+- Understand important legal provisions.
+- Access information related to the Bharatiya Nyaya Sanhita (BNS).
+- Support legal awareness through simplified explanations.
+
+### 4. 📝 Legal Document Drafting
+
+- AI-assisted generation of legal document templates.
+- Support for commonly used legal formats.
+- Simplified drafting assistance for agreements, affidavits, and petitions.
+
+### 5. 📄 PDF Document Analysis
+
+- Upload legal PDF documents for analysis.
+- Extract relevant text from uploaded documents.
+- Identify important clauses and legal information.
+- Generate simplified document summaries.
+
+### 6. 🌐 User-Friendly Interface
+
+- Interactive web-based dashboard.
+- Quick-access legal topic suggestions.
+- Conversational interface for easy navigation.
+- Designed to make legal information accessible to non-technical users.
 
 ---
 
-## 🏗️ Technical Architecture (RAG Pipeline)
+## 🏗️ System Architecture
 
-NYAYA.ai ensures legal precision by eliminating AI hallucinations through a verified Retrieval-Augmented Generation pipeline:
+LEXORA.ai follows a Retrieval-Augmented Generation architecture to improve the relevance and grounding of AI-generated legal responses.
 
-1.  **Vectorization:** Legal datasets (Constitution, BNS Acts, 15,000+ Precedents) are converted into high-dimensional vectors using `all-mpnet-base-v2`.
-2.  **Storage:** Vectors are indexed in a **Pinecone Vector Database** for sub-second similarity retrieval.
-3.  **Retrieval:** When a query is made, the system fetches the most mathematically relevant legal context.
-4.  **Augmentation & Generation:** The retrieved context is processed by **Llama 3.3 (via Groq)** to generate a verified, professional, and cited response.
+### RAG Pipeline
+
+1. **Legal Data Collection:** Relevant legal documents, constitutional provisions, and legal resources are collected.
+2. **Text Processing:** Documents are processed and divided into smaller text chunks.
+3. **Embedding Generation:** Sentence Transformer models convert text chunks into numerical vector representations.
+4. **Vector Storage:** Generated embeddings are stored and indexed using Pinecone.
+5. **Semantic Retrieval:** User queries are converted into embeddings to retrieve relevant legal context.
+6. **Response Generation:** The retrieved context is passed to the language model to generate a relevant response.
+7. **Response Validation:** Retrieved information and citations are used to support the generated answer.
+
+### Architecture Flow
+
+```text
+        User Query
+             |
+             v
+      Frontend Interface
+             |
+             v
+       FastAPI Backend
+             |
+             v
+       Query Processing
+             |
+             v
+      Embedding Generation
+             |
+             v
+       Pinecone Vector DB
+             |
+             v
+      Relevant Context
+             |
+             v
+       LLM Processing
+             |
+             v
+      Response Validation
+             |
+             v
+       Final AI Response
+```
+
+---
+
+## 🛠️ Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| Backend | Python, FastAPI |
+| API Server | Uvicorn |
+| Language Model | Groq-hosted LLM / Local Ollama model |
+| Vector Database | Pinecone |
+| Embedding Model | Sentence Transformers |
+| Embedding Architecture | all-mpnet-base-v2 |
+| NLP Processing | Natural Language Processing |
+| Document Processing | PDF Text Extraction |
+| Version Control | Git and GitHub |
+
+*The actual model provider and configuration depend on the selected backend environment.*
 
 ---
 
 ## 📂 Project Structure
 
+```text
+LEXORA.ai/
+│
+├── backend/
+│   ├── main.py
+│   ├── requirements.txt
+│   ├── .env                  # Local environment variables
+│   └── ...
+│
+├── frontend/
+│   ├── index.html
+│   ├── Images/
+│   ├── style.css
+│   ├── script.js
+│   └── ...
+│
+├── .gitignore
+└── README.md
 ```
-samvidhan-ai/
-├── backend/            # FastAPI Server
-│   ├── main.py         # Primary API endpoints
-│   ├── venv/           # Virtual Environment
-│   ├── .env            # API Keys (Protected)
-│   └── requirements.txt
-├── frontend/           # UI Workspace
-│   ├── index.html      # Main Dashboard
-│   ├── style.css       # Glassmorphism UI logic
-│   └── script.js       # Frontend API handlers
-├── data/               # Legal PDF Datasets
-└── README.md           # Project Documentation
-```
+
+*The structure above represents the main application directories. Additional modules and resources may be present in the repository.*
 
 ---
 
-## 🛠️ Tech Stack
-
-| Layer | Technology |
-| :--- | :--- |
-| **Frontend** | HTML5, CSS3 (Advanced Gradients & Glassmorphism), JS (ES6+) |
-| **Backend** | Python 3.11, FastAPI, Uvicorn |
-| **AI Brain** | Llama 3.3 70B (Groq Cloud API) |
-| **Vector DB** | Pinecone (Serverless Vector Search) |
-| **Embeddings** | HuggingFace Sentence Transformers |
-| **Processing** | PyPDF (Server-side OCR) & HTML2PDF.js (Client-side Export) |
-
----
-
-## ⚙️ Installation & Setup
+## ⚙️ Installation and Setup
 
 ### Prerequisites
-* Python 3.11+
-* Groq API Key
-* Pinecone API Key
 
-### Steps
-1.  **Clone the Repo:** ```bash
-    git clone (https://github.com/Priyanksolanki9853/NYAYA.ai)
-    cd samvidhan-ai
-    ```
-2.  **Install Backend Environment:** ```bash
-    cd backend
-    python -m venv venv
-    .\venv\Scripts\activate  # Windows
-    # source venv/bin/activate # Mac/Linux
-    pip install -r requirements.txt
-    ```
-3.  **Environment Variables:** Create a `.env` file in `backend/` and add:
-    ```env
-    GROQ_API_KEY=your_key_here
-    PINECONE_API_KEY=your_key_here
-    ```
-4.  **Launch:** ```bash
-    # Start Backend
-    python -m uvicorn main:app --reload
-    ```
-    Open `frontend/index.html` in your browser to begin.
+Ensure that the following tools are installed:
+
+- Python 3.11 or later (compatible with project dependencies).
+- Git.
+- Visual Studio Code or another Python IDE.
+- Required API credentials for configured external services.
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/arthi6/PRJ_323-Legal-Awareness-KYR.git
+```
+
+Navigate into the project directory:
+
+```bash
+cd PRJ_323-Legal-Awareness-KYR
+```
+
+### Step 2: Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+Activate it on Windows:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+### Step 3: Install Dependencies
+
+```bash
+pip install -r backend/requirements.txt
+```
+
+### Step 4: Configure Environment Variables
+
+Create a `.env` file inside the backend directory.
+
+Add the API credentials required by your configuration:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+PINECONE_API_KEY=your_pinecone_api_key
+```
+
+Do not upload API keys, passwords, or private credentials to GitHub.
+
+### Step 5: Run the Backend
+
+Navigate to the backend directory:
+
+```bash
+cd backend
+```
+
+Start the FastAPI application:
+
+```bash
+python -m uvicorn main:app --reload
+```
+
+The backend will generally be available at:
+
+```text
+http://127.0.0.1:8000
+```
+
+FastAPI documentation, when enabled:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+### Step 6: Launch the Frontend
+
+Open `frontend/index.html` in your browser or use the VS Code Live Server extension if the frontend configuration supports it.
+
+Ensure that the frontend API configuration points to the running backend.
 
 ---
 
-## Roadmap & Future Vision
+## 🧪 Evaluation and Testing
 
-[x] Phase 1: Core RAG pipeline and BNS/IPC mapping.
+The project can be evaluated using retrieval quality, response relevance, citation correctness, execution time, and functional testing.
 
-[x] Phase 2: Automated Document Drafting.
+The following metrics are used in the project evaluation:
 
-[ ] Phase 3: Support for 12+ regional Indian languages via Whisper API.
+| Evaluation Metric | Result |
+|---|---:|
+| Recall@1 | 0.86 |
+| Recall@3 | 0.93 |
+| Mean Reciprocal Rank (MRR) | 0.90 |
+| Text Query Response Latency | 2.6–3.4 seconds |
+| PDF Analysis Latency | Approximately 6.2 seconds |
+| Functional Test Cases Passed | 20 |
 
-[ ] Phase 4: Fine-tuning on 50,000+ landmark Supreme Court judgments.
+*These are project evaluation results from the tested configuration and are not a guarantee of performance in every environment.*
 
-[ ] Phase 5: Mobile App (iOS/Android) using Flutter.
+---
+
+## 🔮 Future Enhancements
+
+The following improvements are planned for future development:
+
+- **Regional Language Support:** Extend support to multiple Indian regional languages.
+- **Voice-Based Interaction:** Improve voice-enabled legal queries.
+- **Expanded Legal Dataset:** Integrate additional verified legal documents and judgments.
+- **Improved Retrieval:** Enhance semantic search and contextual retrieval accuracy.
+- **Mobile Application:** Develop Android and iOS applications.
+- **Advanced Document Analysis:** Improve extraction, summarization, and identification of important legal clauses.
+- **Enhanced Citation Validation:** Strengthen source verification and response reliability.
 
 ---
 
 ## 🤝 Contributing
 
-Contributions are welcome! 🚀
+Contributions and suggestions are welcome.
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+To contribute:
 
----
+1. Fork this repository.
+2. Create a new feature branch.
 
-## 📜 Disclaimer
-*NYAYA.ai is an experimental tool provided for educational and informational purposes only. It does not constitute formal legal advice. Always consult a certified legal professional for official matters. Predictions made by the AI Judge are based on data patterns and do not guarantee actual court outcomes.*
+```bash
+git checkout -b feature/your-feature-name
+```
 
----
+3. Commit your changes.
 
-## 📄 License
+```bash
+git commit -m "Add: your feature description"
+```
 
-This project is distributed under the **MIT License**. See the `LICENSE` file for more information.
+4. Push your branch.
 
----
+```bash
+git push origin feature/your-feature-name
+```
 
-## 📬 Contact
-
-**Priyank Solanki** 
-
-* [**GitHub**](https://github.com/Priyanksolanki9853)
-* [**Email**](mailto:priyanksolanki9853@gmail.com)
+5. Open a Pull Request.
 
 ---
 
-<div align="center">
-  <sub>Built with 💻 & ☕ by Priyank Solanki. © 2025 All Rights Reserved.</sub>
-</div>
+## ⚠️ Disclaimer
+
+LEXORA.ai is an educational and legal awareness project developed to improve access to legal information.
+
+The platform is not a substitute for professional legal advice, legal representation, or consultation with a qualified advocate.
+
+AI-generated responses may contain inaccuracies or incomplete information. Users should independently verify important legal information using official legal sources and consult qualified legal professionals before making legal decisions.
 
 ---
+
+## 📜 License
+
+This project is intended for academic and educational purposes.
+
+Refer to the repository's LICENSE file for applicable licensing terms.
+
+---
+
+**Developed as a Legal Awareness and Knowledge (KYR) initiative.**
+
+### ⚖️ LEXORA.ai – Making Legal Knowledge Accessible to Everyone.

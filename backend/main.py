@@ -8,11 +8,16 @@ from dotenv import load_dotenv
 from pinecone import Pinecone
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_groq import ChatGroq
-from pypdf import PdfReader 
+from pypdf import PdfReader
 
 load_dotenv()
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 PINECONE_API_KEY = os.getenv("PINECONE_API_KEY")
+
+if not GROQ_API_KEY:
+    raise ValueError("GROQ_API_KEY not found. Check your .env file.")
+if not PINECONE_API_KEY:
+    print("⚠️ PINECONE_API_KEY is missing from .env. Database will be offline.")
 
 app = FastAPI()
 
@@ -25,19 +30,22 @@ app.add_middleware(
 )
 
 # 1. Setup Pinecone & Embeddings
+DB_STATUS = False
+index = None
+embeddings = None
+
 try:
     pc = Pinecone(api_key=PINECONE_API_KEY)
     index = pc.Index("samvidhan-index")
     embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-mpnet-base-v2")
     DB_STATUS = True
-except:
-    print("⚠️ Database offline. Switching to Pure AI Mode.")
-    DB_STATUS = False
+    print("✅ Database connected.")
+except Exception as e:
+    print(f"⚠️ Database offline: {type(e).__name__}: {e}")
 
 # 2. THE PROFESSIONAL BRAIN
 llm = ChatGroq(
-    temperature=0.6, # Slightly higher for creative glossary terms
-    model_name="llama-3.3-70b-versatile", 
+    model="openai/gpt-oss-120b",
     groq_api_key=GROQ_API_KEY
 )
 
@@ -53,7 +61,8 @@ BNS_DATA = [
     {"topic": "Hit and Run", "ipc": "Section 304A", "bns": "Section 106(2)", "desc": "10 Years jail if driver escapes without reporting to police."}
 ]
 
-# --- NEW: AI GLOSSARY ENDPOINT ---
+
+# --- AI GLOSSARY ENDPOINT ---
 @app.get("/glossary")
 async def get_glossary():
     # Randomly pick a category to ensure variety
@@ -78,7 +87,7 @@ async def get_glossary():
             content = content.split("```json")[1].split("```")[0].strip()
         elif "```" in content:
             content = content.split("```")[1].split("```")[0].strip()
-        
+
         return json.loads(content)
     except Exception as e:
         # Fallback
@@ -88,17 +97,18 @@ async def get_glossary():
             {"term": "Res Judicata", "desc": "A matter that has been adjudicated by a competent court and may not be pursued further."}
         ]
 
+
 # --- DAILY QUIZ ENDPOINT ---
 @app.get("/daily_quiz")
 async def get_daily_quiz():
     topics = [
-        "Fundamental Rights (Article 12-35)", 
-        "Directive Principles of State Policy", 
+        "Fundamental Rights (Article 12-35)",
+        "Directive Principles of State Policy",
         "The President of India's Powers",
-        "New Bharatiya Nyaya Sanhita (BNS) changes", 
-        "Cyber Law and IT Act 2000", 
-        "Consumer Protection Rights", 
-        "Right to Information (RTI)", 
+        "New Bharatiya Nyaya Sanhita (BNS) changes",
+        "Cyber Law and IT Act 2000",
+        "Consumer Protection Rights",
+        "Right to Information (RTI)",
         "Famous Supreme Court Judgments",
         "Arrest and Bail Procedures",
         "Women's Rights in India"
@@ -108,7 +118,7 @@ async def get_daily_quiz():
     prompt = f"""
     Generate 1 unique, challenging multiple-choice question about Indian Law.
     Topic Focus: {selected_topic}
-    
+
     Return ONLY valid JSON in this format:
     {{
         "question": "The question text here?",
@@ -133,6 +143,7 @@ async def get_daily_quiz():
             "explanation": "Article 17 explicitly abolishes untouchability."
         }
 
+
 # --- PDF ANALYSIS ENDPOINT ---
 @app.post("/analyze_pdf")
 async def analyze_pdf(file: UploadFile = File(...)):
@@ -140,18 +151,18 @@ async def analyze_pdf(file: UploadFile = File(...)):
         contents = await file.read()
         pdf_file = io.BytesIO(contents)
         reader = PdfReader(pdf_file)
-        
+
         text = ""
         for page in reader.pages[:5]:
             text += page.extract_text()
-            
+
         if not text.strip():
             return {"result": "⚠️ I couldn't read any text from this PDF. It might be an image scan.", "source": "System"}
 
         prompt = f"""
         You are an expert Legal Analyst.
         TASK: Analyze this uploaded legal document text.
-        DOCUMENT CONTENT: {text[:6000]} 
+        DOCUMENT CONTENT: {text[:6000]}
         OUTPUT FORMAT:
         1. **Document Type:** (e.g., Rent Agreement, Court Notice)
         2. **Core Summary:** What is this document about?
@@ -229,7 +240,7 @@ async def search_law(query: str, mode: str = "constitution", lang: str = "en"):
             query_vector = embeddings.embed_query(query)
             search_results = index.query(vector=query_vector, top_k=3, include_metadata=True)
             for match in search_results['matches']:
-                if match['score'] > 0.30: 
+                if match['score'] > 0.30:
                     context_text += match['metadata']['text'] + "\n\n"
                     sources.append(match['id'])
         except Exception as e:
@@ -241,8 +252,9 @@ async def search_law(query: str, mode: str = "constitution", lang: str = "en"):
                 context_text += f"BNS Rule: Old IPC {item['ipc']} -> BNS {item['bns']}. {item['desc']}\n"
                 sources.append("BNS Database")
 
-    if not sources: sources.append("Legal AI Knowledge Base")
-    
+    if not sources:
+        sources.append("Legal AI Knowledge Base")
+
     prompt = f"""
     You are Samvidhan AI, an Indian Legal Advisor.
     QUERY: {query}
